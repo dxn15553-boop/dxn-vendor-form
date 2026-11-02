@@ -223,11 +223,19 @@ const VendorQuotationSubmit: React.FC = () => {
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retry</span>
             </button>
+            {accessKey && (
+              <a
+                href={`https://procurement-web-app-dun.vercel.app/vendor/rfqs/${accessKey}`}
+                className="inline-block px-4 py-2.5 bg-red-600 hover:bg-red-700 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors text-white"
+              >
+                Open Direct Portal
+              </a>
+            )}
             <Link
               to="/vendor/rfqs"
-              className="inline-block px-4 py-2.5 bg-red-600 hover:bg-red-700 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-block px-4 py-2.5 bg-neutral-700 hover:bg-neutral-600 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors text-white"
             >
-              Return to RFQ Inbox
+              RFQ Inbox
             </Link>
           </div>
         </div>
