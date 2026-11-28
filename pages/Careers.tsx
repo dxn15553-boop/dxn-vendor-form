@@ -6,7 +6,14 @@ import { JobApplicationModel } from '../components/JobApplicationModal';
 
 const Careers: React.FC = () => {
    const { content } = useContent();
-   const jobs = content.jobs || [];
+   const jobs = (content.jobs || []).filter((job: any) => {
+      if (!job || !job.role) return false;
+      const role = (job.role || '').toLowerCase();
+      const dept = (job.dept || '').toLowerCase();
+      const isDeputyProdMgr = role.includes('deputy production manager');
+      const isCoffeeOrWetfood = dept.includes('coffee') || dept.includes('wetfood') || role.includes('coffee') || role.includes('wetfood');
+      return !(isDeputyProdMgr && isCoffeeOrWetfood);
+   });
 
    // State to control modal visibility and selected vacancy
    const [isModalOpen, setIsModalOpen] = useState(false);

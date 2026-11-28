@@ -849,9 +849,7 @@ export const INITIAL_CONTENT = {
     { role: "Deputy Production Manager", dept: "Cosmetics & Toiletry", loc: "Siddipet", exp: "10+ Years" },
     { role: "Deputy Production Manager", dept: "Nutraceuticals", loc: "Siddipet", exp: "10+ Years" },
     { role: "Production Manager", dept: "Cosmetics & Toiletry", loc: "Siddipet", exp: "15+ Years" },
-    { role: "Deputy Production Manager", dept: "Coffee", loc: "Siddipet", exp: "10+ Years" },
     { role: "Senior Executive – Maintenance Mechanical Engineer", dept: "Engineering", loc: "Siddipet", exp: "6+ Years" },
-    { role: "Deputy Production Manager", dept: "Wetfood", loc: "Siddipet", exp: "10+ Years" },
     { role: "Senior Manager – Purchase", dept: "Purchase", loc: "Siddipet", exp: "15–20 Years" },
     { role: "Senior Manager – EHS", dept: "EHS", loc: "Siddipet", exp: "15-20 Years" },
     { role: "Boiler Operator", dept: "Maintenance", loc: "Siddipet", exp: "6+ Years" },
@@ -898,6 +896,22 @@ const mergeProducts = (fetchedProducts: any) => {
   return merged;
 };
 
+const cleanJobsList = (jobsList: any[]): any[] => {
+  if (!Array.isArray(jobsList)) return INITIAL_CONTENT.jobs;
+  return jobsList.filter((j: any) => {
+    if (!j || !j.role) return false;
+    const role = (j.role || '').toLowerCase();
+    const dept = (j.dept || '').toLowerCase();
+    const isDeputyProdMgr = role.includes('deputy production manager');
+    const isCoffee = dept.includes('coffee') || role.includes('coffee');
+    const isWetfood = dept.includes('wetfood') || role.includes('wetfood');
+    if (isDeputyProdMgr && (isCoffee || isWetfood)) {
+      return false;
+    }
+    return true;
+  });
+};
+
 export const ContentService = {
   async fetchAll() {
     try {
@@ -923,7 +937,7 @@ export const ContentService = {
           galleryImages: Array.isArray(cloudData.galleryImages) ? cloudData.galleryImages : INITIAL_CONTENT.galleryImages,
           galleryVideos: Array.isArray(cloudData.galleryVideos) ? cloudData.galleryVideos : INITIAL_CONTENT.galleryVideos,
           team: Array.isArray(cloudData.team) ? cloudData.team : INITIAL_CONTENT.team,
-          jobs: Array.isArray(cloudData.jobs) ? cloudData.jobs : INITIAL_CONTENT.jobs,
+          jobs: cleanJobsList(Array.isArray(cloudData.jobs) ? cloudData.jobs : INITIAL_CONTENT.jobs),
           publications: Array.isArray(cloudData.publications) ? cloudData.publications : INITIAL_CONTENT.publications,
           news: Array.isArray(cloudData.news) ? cloudData.news : INITIAL_CONTENT.news,
           divisions: Array.isArray(cloudData.divisions) ? cloudData.divisions : INITIAL_CONTENT.divisions,
@@ -955,7 +969,7 @@ export const ContentService = {
           galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : INITIAL_CONTENT.galleryImages,
           galleryVideos: Array.isArray(parsed.galleryVideos) ? parsed.galleryVideos : INITIAL_CONTENT.galleryVideos,
           team: Array.isArray(parsed.team) ? parsed.team : INITIAL_CONTENT.team,
-          jobs: Array.isArray(parsed.jobs) ? parsed.jobs : INITIAL_CONTENT.jobs,
+          jobs: cleanJobsList(Array.isArray(parsed.jobs) ? parsed.jobs : INITIAL_CONTENT.jobs),
           publications: Array.isArray(parsed.publications) ? parsed.publications : INITIAL_CONTENT.publications,
           news: Array.isArray(parsed.news) ? parsed.news : INITIAL_CONTENT.news,
           divisions: Array.isArray(parsed.divisions) ? parsed.divisions : INITIAL_CONTENT.divisions,
